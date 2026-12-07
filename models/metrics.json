@@ -1,0 +1,21 @@
+{
+  "best_model": "Random Forest Regressor",
+  "train_rows": 2874,
+  "test_rows": 719,
+  "results": [
+    {
+      "model": "Linear Regression",
+      "train_r2": 0.461,
+      "test_r2": 0.475,
+      "test_mae": 16165,
+      "test_rmse": 25753
+    },
+    {
+      "model": "Random Forest Regressor",
+      "train_r2": 0.96,
+      "test_r2": 0.767,
+      "test_mae": 10339,
+      "test_rmse": 17163
+    }
+  ]
+}

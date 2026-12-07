@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}About Project{% endblock %}
+{% block content %}
+
+<header class="page-header">
+  <h1><i class="fa-solid fa-circle-info"></i> About Project</h1>
+  <p>Used Car Price Prediction</p>
+</header>
+
+<div class="card about">
+  <h2>What this project does</h2>
+  <p>This project uses supervised machine learning regression to estimate the resale price of a used car from its brand, model, manufacturing year, kilometers driven, fuel type, transmission and accident history.</p>
+
+  <h2>Objectives</h2>
+  <ul>
+    <li>Clean and prepare used car data.</li>
+    <li>Train and compare regression models using R², MAE and RMSE.</li>
+    <li>Save the preprocessing and model as one pipeline.</li>
+    <li>Give users a simple web form that returns an estimated price.</li>
+  </ul>
+
+  <h2>Technologies used</h2>
+  <ul>
+    <li>Python, Flask</li>
+    <li>Pandas, NumPy, Scikit-learn, Joblib</li>
+    <li>HTML, CSS, JavaScript</li>
+  </ul>
+
+  <h2>Machine learning workflow</h2>
+  <ul>
+    <li>Load and clean the dataset, then remove extreme outliers.</li>
+    <li>Create the car age feature from the manufacturing year.</li>
+    <li>Split the data 80% training and 20% testing.</li>
+    <li>Encode text columns and train Linear Regression and Random Forest Regressor.</li>
+    <li>Keep the model with the better test R² and save it as a .pkl file.</li>
+  </ul>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>The model cannot see physical condition, service records or exact trim and options.</li>
+    <li>Predictions reflect the historical dataset and can become outdated.</li>
+    <li>Rare brands and models have less reliable estimates.</li>
+  </ul>
+
+  <h2>Future scope</h2>
+  <ul>
+    <li>Retrain regularly with fresh market data.</li>
+    <li>Add more features such as city, variant and service history.</li>
+    <li>Show a price range instead of a single value.</li>
+  </ul>
+
+  <h2>Project details</h2>
+  <p>Student: Parmeet Kaur &nbsp;|&nbsp; University Roll No: 2418844 &nbsp;|&nbsp; BCA, Chandigarh College of Technology, Landran</p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-label="Blue sedan">
+  <ellipse cx="300" cy="248" rx="250" ry="14" fill="#102D52" opacity="0.15"/>
+  <path d="M60 205 C60 175 85 160 130 154 L200 98 C215 86 235 80 260 80 L360 80 C390 80 410 88 430 108 L470 150 C520 155 545 170 545 200 L545 214 L60 214 Z" fill="#0866C6"/>
+  <path d="M215 104 L260 96 L300 96 L300 150 L170 150 Z" fill="#CFE6FF"/>
+  <path d="M312 96 L360 96 C378 96 390 102 402 114 L425 150 L312 150 Z" fill="#CFE6FF"/>
+  <rect x="60" y="196" width="485" height="18" fill="#0A4E98"/>
+  <rect x="520" y="178" width="26" height="12" rx="4" fill="#FFF3B0"/>
+  <rect x="60" y="178" width="22" height="12" rx="4" fill="#FF8A8A"/>
+  <circle cx="165" cy="214" r="38" fill="#102D52"/><circle cx="165" cy="214" r="20" fill="#C9D6E6"/><circle cx="165" cy="214" r="7" fill="#102D52"/>
+  <circle cx="440" cy="214" r="38" fill="#102D52"/><circle cx="440" cy="214" r="20" fill="#C9D6E6"/><circle cx="440" cy="214" r="7" fill="#102D52"/>
+</svg>

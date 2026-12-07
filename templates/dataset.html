@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Dataset Overview{% endblock %}
+{% block content %}
+
+<header class="page-header">
+  <h1><i class="fa-solid fa-database"></i> Dataset Overview</h1>
+  <p>Cars used to train the price prediction model</p>
+</header>
+
+{% if stats %}
+<div class="stat-row">
+  <div class="stat"><strong>{{ stats.records }}</strong><span>Total records</span></div>
+  <div class="stat"><strong>{{ stats.brands }}</strong><span>Available brands</span></div>
+</div>
+{% endif %}
+
+<div class="card">
+  <input type="search" id="dataset-search" placeholder="Search brand, model, fuel, accident...">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>brand</th><th>model</th><th>year</th><th>km_driven</th><th>fuel</th>
+            <th>transmission</th><th>accident</th><th>price ($)</th></tr>
+      </thead>
+      <tbody id="dataset-body">
+        <tr><td colspan="8">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pager">
+    <button id="prev-page" class="button light">Previous</button>
+    <span id="page-info"></span>
+    <button id="next-page" class="button light">Next</button>
+  </div>
+</div>
+
+<h2 class="section-title"><i class="fa-solid fa-cube"></i> Model Artifacts</h2>
+{% if model_loaded %}
+  <div class="success-bar"><i class="fa-solid fa-check"></i> Model loaded successfully! &nbsp; Model file: {{ model_file }}</div>
+{% else %}
+  <div class="message error">Model not loaded. Information not available yet. Run train_model.py first.</div>
+{% endif %}
+
+<div class="card">
+  <h2>Regression Accuracy, Error Metrics &amp; Model Comparison</h2>
+  {% if metrics %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Model</th><th>Train R²</th><th>Test R²</th><th>Test MAE ($)</th><th>Test RMSE ($)</th></tr></thead>
+      <tbody>
+        {% for row in metrics.results %}
+        <tr class="{{ 'best' if row.model == metrics.best_model }}">
+          <td>{{ row.model }}</td><td>{{ row.train_r2 }}</td><td>{{ row.test_r2 }}</td>
+          <td>{{ "{:,}".format(row.test_mae) }}</td><td>{{ "{:,}".format(row.test_rmse) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Best model: <strong>{{ metrics.best_model }}</strong>. Split: {{ metrics.train_rows }} training rows and {{ metrics.test_rows }} test rows (80% / 20%).</p>
+  {% else %}
+  <p>Information not available yet. Run train_model.py to create the scores.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

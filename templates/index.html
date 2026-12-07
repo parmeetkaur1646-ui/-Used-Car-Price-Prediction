@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<header class="page-header">
+  <h1><i class="fa-solid fa-car-side"></i> Used Car Price Prediction</h1>
+  <p>Know the True Value of Your Car</p>
+</header>
+
+<!-- Red / green message bar (filled by script.js) -->
+<div id="message" class="message hidden"></div>
+
+<!-- ===== Form view ===== -->
+<section id="form-view" class="dashboard">
+  <div class="car-picture">
+    <img src="{{ url_for('static', filename='images/car-banner.png') }}" alt="Blue sedan car">
+  </div>
+
+  <form id="predict-form" class="card" novalidate>
+    <h2>Enter Vehicle Details</h2>
+
+    <label for="brand">Brand / Company</label>
+    <select id="brand" name="brand"><option value="">Select brand</option></select>
+
+    <label for="model">Model</label>
+    <select id="model" name="model"><option value="">Select brand first</option></select>
+
+    <label for="year">Manufacturing Year</label>
+    <select id="year" name="year"><option value="">Select year</option></select>
+
+    <label for="km_driven">Kilometers Driven</label>
+    <input type="number" id="km_driven" name="km_driven" min="0" max="1000000" placeholder="e.g. 45000">
+
+    <label for="fuel">Fuel Type</label>
+    <select id="fuel" name="fuel"><option value="">Select fuel</option></select>
+
+    <label for="transmission">Transmission</label>
+    <select id="transmission" name="transmission"><option value="">Select transmission</option></select>
+
+    <label for="accident">Accident History</label>
+    <select id="accident" name="accident"><option value="">Select accident history</option></select>
+
+    <button type="submit" id="predict-button" class="button primary">
+      <i class="fa-solid fa-chart-simple"></i> Predict Price
+    </button>
+  </form>
+</section>
+
+<!-- ===== Result view (hidden until a prediction is made) ===== -->
+<section id="result-view" class="result hidden">
+  <div class="success-bar"><i class="fa-solid fa-circle-check"></i> Prediction Successful!</div>
+
+  <div class="card">
+    <h2>Your Input Summary</h2>
+    <table class="summary">
+      <tr><td>Brand / Company</td><td id="r-brand"></td></tr>
+      <tr><td>Model</td><td id="r-model"></td></tr>
+      <tr><td>Year</td><td id="r-year"></td></tr>
+      <tr><td>Kilometers Driven</td><td id="r-km"></td></tr>
+      <tr><td>Fuel Type</td><td id="r-fuel"></td></tr>
+      <tr><td>Transmission</td><td id="r-transmission"></td></tr>
+      <tr><td>Accident History</td><td id="r-accident"></td></tr>
+    </table>
+  </div>
+
+  <div class="price-card">
+    <div id="r-price" class="price"></div>
+    <div class="price-label">Estimated Resale Price</div>
+  </div>
+
+  <p class="note">This is a statistical estimate from historical data. Real prices also depend on condition, service history and location.</p>
+
+  <div class="button-row">
+    <button id="another-button" class="button primary">Predict Another Car</button>
+    <a href="{{ url_for('index') }}" class="button light">Back to Dashboard</a>
+    <button id="print-button" class="button light"><i class="fa-solid fa-print"></i> Print Result</button>
+  </div>
+</section>
+
+{% endblock %}
